@@ -5,4 +5,4 @@ Requirements: obabel and DockRMSD executable (https://zhanggroup.org/DockRMSD/) 
 Usage: multipdbqt2rmsd.pl -l docked.pdbqt -r xray.mol2
 
 where xray.mol2 is the reference file in mol2 format. The pdbqt pose conversion to mol2 will rely on openbabel, which occasionally
-give problems, such as when openbabel decides to draw additional bond due to the proximity of atoms (this can happen if the ligand has intramolecular clashes). 
+gives problems, e.g. when openbabel decides to draw additional bond due to the proximity of atoms (this can happen if the ligand has intramolecular clashes). 
