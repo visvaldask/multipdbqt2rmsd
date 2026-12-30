@@ -1,11 +1,9 @@
 #!/usr/bin/perl -w
 #
-# based on smina_mergeflexrigid_score_v2_retain.pl
 use strict;
 use warnings;
 use Getopt::Std;
 
-#die "Usage: $0 -r receptor.pdbqt -l dockedlig.pdbqt\n" if (@ARGV==0);
 die "Usage: $0 -l docked.pdbqt -r xray.mol2\n" if (@ARGV==0);
 
 
@@ -43,7 +41,6 @@ while(<LIGF>){
 	if(/^ENDMDL/){
 		close(LIG1F);
         system("obabel ${root}_$modl.pdbqt -h -omol2 -O ${root}_$modl.mol2");
-        #system("DockRMSD frag.mol2 2YI7_resorcinol.mol2");
         my $rmsd="NA";
         open(RMSOUT,"DockRMSD ${root}_$modl.mol2 $reff -s|");
         while(<RMSOUT>){
@@ -52,8 +49,7 @@ while(<LIGF>){
           print "output from DockRMSD: $_\n";
         }
         close(RMSOUT);
-        print "${root}_$modl.mol2 RMSD: $rmsd\n";
-        #unlink("tmp111"); 
+        print "${root}_$modl.mol2 RMSD: $rmsd\n"; 
         print OUTF "${root}_$modl.mol2\tRMSD:\t$rmsd\n";
         unlink("${root}_$modl.pdbqt"); 
         unlink("${root}_$modl.mol2"); 
